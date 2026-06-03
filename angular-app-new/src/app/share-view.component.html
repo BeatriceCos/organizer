@@ -1,0 +1,33 @@
+<div class="share-shell">
+  <h2>{{ title || 'Elenco condiviso' }}</h2>
+
+  <table class="items-table">
+    <thead>
+      <tr>
+        <th>Elenco materiali</th>
+        <th>Numerosità</th>
+        <th>Assegnato a</th>
+        <th>Note aggiuntive</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of items">
+        <td>{{ item.title }}</td>
+        <td>
+          <input type="number" min="0" [(ngModel)]="item.quantity" />
+        </td>
+        <td>
+          <input type="text" [(ngModel)]="item.assignee" />
+        </td>
+        <td>
+          <input type="text" [(ngModel)]="item.notes" />
+        </td>
+        <td>
+          <input type="text" [(ngModel)]="item.status" />
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>

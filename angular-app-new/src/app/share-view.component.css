@@ -1,0 +1,36 @@
+.share-shell {
+  max-width: 980px;
+  margin: 28px auto;
+  padding: 18px;
+  background: rgba(255,255,255,0.98);
+  border-radius: 12px;
+  border: 1px solid rgba(38,152,206,0.12);
+}
+
+.share-shell h2 {
+  margin-bottom: 12px;
+  color: #143a66;
+}
+
+.items-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.items-table th,
+.items-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #e6eef8;
+}
+
+.items-table input {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #d0d6e5;
+  border-radius: 6px;
+}
+
+.hint {
+  margin-top: 12px;
+  color: #355277;
+}

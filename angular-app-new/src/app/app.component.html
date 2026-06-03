@@ -1,0 +1,34 @@
+<div class="page-shell" [class.selected]="selectedCard">
+  <app-share-view *ngIf="isSharePath"></app-share-view>
+
+  <ng-container *ngIf="!isSharePath">
+    <header *ngIf="!selectedCard">
+      <h1>Organizer</h1>
+      <p>Seleziona una delle attività che desideri gestire</p>
+    </header>
+
+    <section *ngIf="!selectedCard">
+      <app-card-list [cards]="cards" (cardSelected)="selectCard($event)"></app-card-list>
+    </section>
+
+    <section *ngIf="selectedCard">
+      <button class="back-button" (click)="backToCards()">← Torna alla HomePage</button>
+
+      <app-1-screen
+        *ngIf="selectedCard.screen === 'workshopScuole'"
+        [screen]="selectedCard.screen"
+        [title]="selectedCard.title"
+        [items]="workshopScuoleItems"
+        (taskUpdated)="onTaskChange($event)">
+      </app-1-screen>
+
+      <app-2-screen
+        *ngIf="selectedCard.screen === 'workshopFiere'"
+        [screen]="selectedCard.screen"
+        [title]="selectedCard.title"
+        [items]="workshopFiereItems"
+        (taskUpdated)="onTaskChange($event)">
+      </app-2-screen>
+    </section>
+  </ng-container>
+</div>

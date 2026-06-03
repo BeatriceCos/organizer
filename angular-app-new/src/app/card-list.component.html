@@ -1,0 +1,9 @@
+<div class="cards-grid">
+  <div class="card" *ngFor="let card of cards" (click)="select(card)">
+    <div class="card-top">
+      <span class="card-badge">Seleziona</span>
+    </div>
+    <h2>{{ card.title }}</h2>
+    <p>{{ card.description }}</p>
+  </div>
+</div>

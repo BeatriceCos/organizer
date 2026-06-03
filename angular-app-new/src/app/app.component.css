@@ -1,0 +1,44 @@
+.page-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  font-family: Inter, Arial, sans-serif;
+  background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+}
+
+header {
+  text-align: center;
+  padding-bottom: 20px;
+}
+
+header h1 {
+  margin-bottom: 8px;
+  font-size: 2.8rem;
+  letter-spacing: -0.04em;
+  color: #10294b;
+}
+
+header p {
+  margin: 0;
+  color: #42536d;
+  font-size: 1rem;
+}
+
+.back-button {
+  margin-bottom: 16px;
+  border: none;
+  background: #5279ed;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.back-button:hover {
+  background: #486bd6;
+}
+
+.page-shell.selected {
+  padding-top: 0;
+}

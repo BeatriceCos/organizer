@@ -1,0 +1,418 @@
+﻿.screen-shell {
+  background: linear-gradient(180deg, rgba(38, 152, 206, 0.18) 0%, rgba(28, 93, 176, 0.14) 100%);
+  padding: 20px;
+  border-radius: 18px;
+  border: 1px solid rgba(38, 152, 206, 0.25);
+  box-shadow: 0 18px 36px rgba(14, 59, 100, 0.08);
+}
+
+.screen-shell h2 {
+  margin-bottom: 10px;
+  color: #143a66;
+}
+
+.screen-shell p {
+  margin-bottom: 24px;
+  color: #233f65;
+}
+
+.items-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 18px;
+  margin-top: 16px;
+}
+
+.items-table th:nth-child(1),
+.items-table td:nth-child(1) {
+  width: 38%;
+}
+
+.items-table th:nth-child(2),
+.items-table td:nth-child(2) {
+  width: 14%;
+}
+
+.items-table th:nth-child(3),
+.items-table td:nth-child(3) {
+  width: 20%;
+}
+
+.items-table th:nth-child(4),
+.items-table td:nth-child(4) {
+  width: 18%;
+}
+
+.items-table th:nth-child(5),
+.items-table td:nth-child(5) {
+  width: 150px;
+  min-width: 150px;
+}
+
+.items-table th,
+.items-table td {
+  padding: 14px 18px;
+  background: transparent;
+  vertical-align: top;
+}
+
+.items-table th {
+  text-align: left;
+  font-weight: 700;
+  color: #333;
+  background: transparent;
+  padding-bottom: 10px;
+}
+
+.items-table tbody tr {
+  border: 1px solid rgba(38, 152, 206, 0.18);
+  border-radius: 14px;
+  background: rgba(38, 152, 206, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+
+.task-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.manual-input input,
+.items-table input,
+.items-table select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #d0d6e5;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.manual-input {
+  margin-top: 8px;
+}
+
+.deck-subsection-row td {
+  padding: 6px 20px 8px;
+}
+
+.deck-subsection {
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(38, 152, 206, 0.16);
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+.deck-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 0;
+}
+
+.deck-field:last-child {
+  margin-bottom: 0;
+}
+
+.deck-field label {
+  font-weight: 600;
+  color: #133759;
+  font-size: 0.75rem;
+  white-space: normal;
+  line-height: 1.2;
+}
+
+.deck-field input,
+.deck-field textarea {
+  width: 100%;
+  padding: 4px 6px;
+  border-radius: 5px;
+  border: 1px solid #d0d6e5;
+  resize: none;
+  font-size: 0.8rem;
+  min-height: 26px;
+  box-sizing: border-box;
+}
+
+.deck-field textarea {
+  max-height: 40px;
+}
+
+.share-panel {
+  margin-top: 24px;
+  display: grid;
+  gap: 14px;
+}
+
+.confirm-button,
+.copy-button {
+  border: none;
+  background: #2672d4;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.confirm-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.share-link-box {
+  border: 1px solid rgba(38, 152, 206, 0.24);
+  background: rgba(255, 255, 255, 0.92);
+  padding: 16px;
+  border-radius: 16px;
+}
+
+.share-link-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.share-link-row input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #d0d6e5;
+  background: #f8fbff;
+}
+
+.copy-button {
+  min-width: 110px;
+}
+
+.share-selection {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.share-selection p {
+  margin: 0;
+  color: #0f2b56;
+  font-weight: 600;
+}
+
+.selection-button {
+  border: 1px solid rgba(38, 152, 206, 0.3);
+  background: rgba(255, 255, 255, 0.95);
+  color: #0f2b56;
+  padding: 10px 14px;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.selection-button.active {
+  background: #2672d4;
+  color: #fff;
+  border-color: #1a5fb0;
+}
+
+.past-workshop-card.selected {
+  border-color: #2672d4;
+  background: rgba(38, 116, 212, 0.08);
+}
+
+.done {
+  text-decoration: line-through;
+  color: #777;
+}
+
+.item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #e3e7f0;
+}
+
+.item-row:last-child {
+  border-bottom: none;
+}
+
+.items-table tbody tr.status-da-assegnare {
+  background-color: rgba(245, 17, 17, 0.22);
+  color: #2a1f1f;
+}
+
+.items-table tbody tr.status-da-iniziare {
+  background-color: rgba(255, 176, 77, 0.24);
+  color: #3f2e06;
+}
+
+.items-table tbody tr.status-in-corso {
+  background-color: rgba(38, 152, 206, 0.26);
+  color: #102940;
+}
+
+.items-table tbody tr.status-completata {
+  background-color: rgba(104, 204, 105, 0.22);
+  color: #163b1a;
+}
+
+.past-workshops-section {
+  margin-top: 32px;
+}
+
+.past-workshops-section h3 {
+  margin-bottom: 14px;
+  color: #0f2b56;
+}
+
+.past-workshops-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+  gap: 20px;
+}
+
+.past-workshop-card {
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(38, 152, 206, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.past-workshop-card h4 {
+  margin: 0 0 10px;
+  color: #143a66;
+  font-size: 1rem;
+}
+
+.past-workshop-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.past-workshop-table thead {
+  background: rgba(38, 152, 206, 0.08);
+}
+
+.past-workshop-table th {
+  padding: 8px 10px;
+  text-align: left;
+  font-weight: 600;
+  color: #143a66;
+  border-bottom: 1px solid rgba(38, 152, 206, 0.2);
+}
+
+.past-workshop-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(38, 152, 206, 0.1);
+  color: #415a7d;
+}
+
+.past-workshop-table tbody tr:hover {
+  background: rgba(38, 152, 206, 0.04);
+}
+
+.past-workshop-table input,
+.past-workshop-table select {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #d0d6e5;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+
+.use-workshop-button {
+  border: none;
+  background: #2672d4;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 400;
+  font-size: 0.9rem;
+  transition: background 0.2s ease;
+  align-self: flex-start;
+}
+
+.use-workshop-button:hover {
+  background: #1a5fb0;
+}
+
+.add-item-row {
+  background: rgba(104, 204, 105, 0.12) !important;
+  border-color: rgba(104, 204, 105, 0.3) !important;
+}
+
+.add-item-row td {
+  padding: 10px 18px;
+}
+
+.add-item-button {
+  border: none;
+  background: #68cc69;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background 0.2s ease;
+  width: 100%;
+}
+
+.add-item-button:hover {
+  background: #52b053;
+}
+
+.add-item-row input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #d0d6e5;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.add-item-row-workshop {
+  background: rgba(104, 204, 105, 0.12);
+  border-top: 1px solid rgba(104, 204, 105, 0.2);
+}
+
+.add-item-row-workshop td {
+  padding: 8px 10px;
+}
+
+.add-item-row-workshop input {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #d0d6e5;
+  border-radius: 5px;
+  font-size: 0.9rem;
+}
+
+.add-item-row-workshop button {
+  width: 100%;
+  border: none;
+  background: #68cc69;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: background 0.2s ease;
+}
+
+.add-item-row-workshop button:hover {
+  background: #52b053;
+}
+
+.past-workshop-action {
+  font-weight: 700;
+  color: #0f2b56;
+}

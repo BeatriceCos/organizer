@@ -1,0 +1,124 @@
+<div class="screen-shell">
+  <h2>{{ title }}</h2>
+
+  <table class="items-table">
+    <thead>
+      <tr>
+        <th>Elenco materiali</th>
+        <th>Numerosità</th>
+        <th>Assegnato a</th>
+        <th>Note aggiuntive</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <ng-container *ngFor="let item of items">
+        <tr [ngClass]="statusClass(item.status)">
+          <td>
+            <span class="task-title">{{ item.title }}</span>
+          </td>
+          <td>
+            <input type="number" min="0" [(ngModel)]="item.quantity" placeholder="-" />
+          </td>
+          <td>
+            <select [(ngModel)]="item.assigneeSelection" (ngModelChange)="onAssigneeSelectionChange(item, $event)">
+              <option *ngFor="let option of volunteerOptions" [value]="option">{{ option }}</option>
+            </select>
+            <div *ngIf="item.assigneeSelection === 'Nuovo volontario'" class="manual-input">
+              <input type="text" [(ngModel)]="item.assignee" placeholder="Inserisci nome" />
+            </div>
+          </td>
+          <td>
+            <input type="text" [(ngModel)]="item.notes" placeholder="Note aggiuntive" />
+          </td>
+          <td>
+            <select [(ngModel)]="item.status" (ngModelChange)="updateStatus(item, $event)">
+              <option *ngFor="let option of statusOptions" [value]="option">{{ option }}</option>
+            </select>
+          </td>
+        </tr>
+        <tr *ngIf="isDeckItem(item)" class="deck-subsection-row">
+          <td colspan="5">
+            <div class="deck-subsection">
+              <div class="deck-field">
+                <label>Titolo del deck</label>
+                <input type="text" [(ngModel)]="item.deckTitle" placeholder="Titolo del deck" />
+              </div>
+              <div class="deck-field">
+                <label>Info inserite nel deck</label>
+                <textarea [(ngModel)]="item.deckInfo" placeholder="Descrizione dei contenuti del deck"></textarea>
+              </div>
+              <div class="deck-field">
+                <label>Slide o video presenti</label>
+                <input type="text" [(ngModel)]="item.deckMedia" placeholder="Elenco slide e/o video" />
+              </div>
+            </div>
+          </td>
+        </tr>
+      </ng-container>
+    </tbody>
+  </table>
+
+  <div class="top-use-button">
+    <button class="confirm-button" (click)="generateShareLink()">Usa questo elenco</button>
+  </div>
+
+  <section class="past-workshops-section">
+    <h3>Fiere passate</h3>
+    <div class="past-workshops-container">
+      <div class="past-workshop-card" *ngFor="let workshop of pastWorkshops">
+        <h4>{{ workshop.title }}</h4>
+        <table class="past-workshop-table">
+          <thead>
+            <tr>
+              <th>Materiale</th>
+              <th>Quantità</th>
+              <th>Assegnato a</th>
+              <th>Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of workshop.items">
+              <td>{{ item.title }}</td>
+              <td>
+                <input type="number" min="0" [value]="item.quantity" (change)="item.quantity = +$event.target.value" />
+              </td>
+              <td>
+                <select [(ngModel)]="item.assignee">
+                  <option *ngFor="let option of volunteerOptions" [value]="option">{{ option }}</option>
+                </select>
+              </td>
+              <td>
+                <input type="text" [(ngModel)]="item.notes" placeholder="Note" />
+              </td>
+            </tr>
+            <tr class="add-item-row-workshop">
+              <td>
+                <input type="text" [value]="getNewItemTitle(workshop.id)" (input)="setNewItemTitle(workshop.id, $event.target.value)" placeholder="Nuovo materiale" />
+              </td>
+              <td>
+                <input type="number" min="0" [value]="getNewItemQuantity(workshop.id)" (input)="setNewItemQuantity(workshop.id, $event.target.value)" placeholder="-" />
+              </td>
+              <td></td>
+              <td>
+                <button class="add-item-button" (click)="addNewItemToWorkshop(workshop)">Aggiungi</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <button class="use-workshop-button" (click)="useWorkshopAsTemplate(workshop)">Usa questo elenco</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="share-panel">
+    <div *ngIf="shareLink" class="share-link-box">
+      <label>Link condivisibile</label>
+      <div class="share-link-row">
+        <input type="text" [value]="shareLink" readonly />
+        <button class="copy-button" (click)="copyShareLink()">Copia</button>
+      </div>
+      <p>Usa questo link per aprire la lista da un altro browser o dispositivo e modificarla.</p>
+    </div>
+  </div>
+</div>
